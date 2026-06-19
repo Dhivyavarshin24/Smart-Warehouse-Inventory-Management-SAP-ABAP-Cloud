@@ -1,0 +1,19 @@
+@EndUserText.label : 'Warehouse Stock Information'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zdbstock_items {
+
+  key mandt          : abap.clnt not null;
+  key mat_id         : zde_mat_id not null;
+  key warehouse_id   : zde_wh_id not null;
+  quantity           : zdet_qty;
+  price_per_unit     : zdet_price;
+  created_by         : abp_creation_user;
+  created_at         : abp_creation_tstmpl;
+  last_changed_by    : abp_lastchange_user;
+  last_changed_at    : abp_lastchange_tstmpl;
+  local_last_changed : abp_locinst_lastchange_tstmpl;
+
+}

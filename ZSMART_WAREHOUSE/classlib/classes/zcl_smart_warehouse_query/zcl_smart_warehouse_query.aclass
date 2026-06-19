@@ -1,0 +1,26 @@
+CLASS zcl_smart_warehouse_query DEFINITION
+  PUBLIC
+  FINAL.
+
+  PUBLIC SECTION.
+    INTERFACES if_oo_adt_classrun.
+
+ENDCLASS.
+
+CLASS zcl_smart_warehouse_query IMPLEMENTATION.
+
+  METHOD if_oo_adt_classrun~main.
+
+    SELECT
+      mat_id,
+      SUM( quantity ) AS total_quantity
+      FROM zdbstock_items
+      GROUP BY mat_id
+      HAVING SUM( quantity ) > 100
+      INTO TABLE @DATA(lt_materials).
+
+    out->write( lt_materials ).
+
+  ENDMETHOD.
+
+ENDCLASS.

@@ -1,0 +1,80 @@
+CLASS zcl_stock_loader DEFINITION
+  PUBLIC
+  FINAL.
+
+  PUBLIC SECTION.
+
+    INTERFACES if_oo_adt_classrun.
+
+ENDCLASS.
+
+CLASS zcl_stock_loader IMPLEMENTATION.
+
+  METHOD if_oo_adt_classrun~main.
+
+    DATA:
+      it_mat   TYPE TABLE OF zdbmat_master,
+      it_stock TYPE TABLE OF zdbstock_items.
+
+    it_mat = VALUE #(
+
+      ( mandt    = sy-mandt
+        mat_id   = 'M1001'
+        mat_name = 'Laptop'
+        unit     = 'EA' )
+
+      ( mandt    = sy-mandt
+        mat_id   = 'M1002'
+        mat_name = 'Mouse'
+        unit     = 'EA' )
+
+      ( mandt    = sy-mandt
+        mat_id   = 'M1003'
+        mat_name = 'Keyboard'
+        unit     = 'EA' )
+
+    ).
+
+    INSERT zdbmat_master FROM TABLE @it_mat.
+
+    it_stock = VALUE #(
+
+      ( mandt          = sy-mandt
+        mat_id         = 'M1001'
+        warehouse_id   = 'WH01'
+        quantity       = 60
+        price_per_unit = 50000 )
+
+      ( mandt          = sy-mandt
+        mat_id         = 'M1001'
+        warehouse_id   = 'WH02'
+        quantity       = 50
+        price_per_unit = 52000 )
+
+      ( mandt          = sy-mandt
+        mat_id         = 'M1002'
+        warehouse_id   = 'WH01'
+        quantity       = 120
+        price_per_unit = 500 )
+
+      ( mandt          = sy-mandt
+        mat_id         = 'M1003'
+        warehouse_id   = 'WH01'
+        quantity       = 70
+        price_per_unit = 1500 )
+
+      ( mandt          = sy-mandt
+        mat_id         = 'M1003'
+        warehouse_id   = 'WH02'
+        quantity       = 60
+        price_per_unit = 1400 )
+
+    ).
+
+    INSERT zdbstock_items FROM TABLE @it_stock.
+
+    out->write( 'Data inserted successfully' ).
+
+  ENDMETHOD.
+
+ENDCLASS.

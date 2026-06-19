@@ -1,0 +1,18 @@
+@EndUserText.label : 'Material Master Table'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zdbmat_master {
+
+  key mandt          : abap.clnt not null;
+  key mat_id         : zde_mat_id not null;
+  mat_name           : zde_mat_name;
+  unit               : zdet_unit;
+  created_by         : abp_creation_user;
+  created_at         : abp_creation_tstmpl;
+  last_changed_by    : abp_lastchange_user;
+  last_changed_at    : abp_lastchange_tstmpl;
+  local_last_changed : abp_locinst_lastchange_tstmpl;
+
+}
